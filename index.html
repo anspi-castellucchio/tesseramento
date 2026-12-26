@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tesseramento 2027 | ANSPI Castellucchio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--blu:#0870b7;--blu-scuro:#055a96;--blu-pallido:#e6f3fb;--arancio:#ff8427;--verde:#2E7D32;--rosso:#C62828;--grigio:#F5F7FA;--bordo:#DDE3EA;--bordo-campo:#8693a3;--testo:#1A2332;--testo-sec:#526174;--raggio:16px;--raggio-sm:10px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--grigio);color:var(--testo);font:18px/1.5 Lato,Arial,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Nunito,Arial,sans-serif;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,7vw,38px);font-weight:900;color:var(--blu-scuro)}
+h2{font-size:21px;font-weight:900}
+h1:focus{outline:none}
+p{margin:0}
+a{color:var(--blu-scuro)}
+header{background:#fff;border-bottom:3px solid var(--blu);padding:14px 20px;text-align:center}
+header img{height:65px;max-width:100%;vertical-align:middle}
+#anteprima{background:#fff3cd;color:#5c4300;padding:10px 20px;text-align:center;font-size:16px}
+main{max-width:700px;margin:0 auto;padding:28px 20px 60px}
+footer{max-width:700px;margin:0 auto;padding:0 20px 40px;font-size:15px;color:var(--testo-sec);text-align:center}
+.passi{display:flex;gap:6px;margin-bottom:10px}
+.passi span{flex:1;height:6px;border-radius:3px;background:var(--bordo)}
+.passi .on{background:var(--blu)}
+.passo-testo{font-size:15px;color:var(--testo-sec);margin-bottom:18px}
+.sotto{color:var(--testo-sec);margin-top:10px}
+.scheda{background:#fff;border:1px solid var(--bordo);border-radius:var(--raggio);padding:22px;margin-top:20px}
+.scheda>h2+*{margin-top:12px}
+.prezzi{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.prezzi td{padding:10px 0;border-top:1px solid var(--bordo)}
+.prezzi tr:first-child td{border-top:0}
+.prezzi td:last-child{text-align:right;font-weight:700}
+.campo{margin-top:16px}
+.campo label:not(.scelta),.gruppo-tit{display:block;font-weight:700;margin-bottom:6px}
+.facolt{font-weight:400;color:var(--testo-sec)}
+.aiuto{font-size:16px;color:var(--testo-sec);margin-top:6px}
+input:not([type=checkbox]):not([type=radio]),textarea{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid var(--bordo-campo);border-radius:var(--raggio-sm);padding:12px 14px;min-height:50px}
+textarea{min-height:90px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--arancio);outline-offset:2px}
+input[aria-invalid=true]{border:2px solid var(--rosso)}
+.err{color:var(--rosso);font-size:16px;margin-top:6px}
+#f-codice{font-size:28px;letter-spacing:8px;text-align:center;max-width:240px;font-variant-numeric:tabular-nums}
+.maiusc{text-transform:uppercase}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.locprov{display:grid;grid-template-columns:1fr 110px 90px;gap:0 16px}
+@media(max-width:560px){.due{grid-template-columns:1fr}.locprov{grid-template-columns:1fr 1fr}.locprov>:first-child{grid-column:1/-1}.scheda{padding:18px}}
+button{font:700 18px/1.2 Nunito,Arial,sans-serif;cursor:pointer;border-radius:var(--raggio-sm);min-height:50px;padding:13px 22px;border:1px solid transparent}
+.pri{background:var(--blu);color:#fff}
+.pri:hover{background:var(--blu-scuro)}
+.sec{background:#fff;color:var(--blu-scuro);border-color:var(--blu)}
+.sec:hover{background:var(--blu-pallido)}
+.testo{background:none;color:var(--blu-scuro);text-decoration:underline;padding:8px 4px;min-height:44px}
+button:disabled{opacity:.6;cursor:default}
+.azioni{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.azioni .pri{flex:1;min-width:150px}
+.persone{list-style:none;margin:20px 0 0;padding:0;background:#fff;border:1px solid var(--bordo);border-radius:var(--raggio)}
+.persone li{padding:14px 18px;border-top:1px solid var(--bordo);display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.persone li:first-child{border-top:0}
+.persone li>label{flex:1;display:flex;gap:14px;align-items:center;cursor:pointer;min-height:44px;min-width:0}
+.dati{flex:0 0 100%;background:var(--grigio);border-radius:var(--raggio-sm);padding:14px 16px 8px}
+.dati dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 16px}
+.dati dt{margin:0}
+.dati .scelta{margin-top:10px;font-weight:700}
+.persone b{display:block;overflow-wrap:anywhere}
+.persone small{font-size:16px;color:var(--testo-sec);display:block}
+.persone .manca{color:#9a4a00}
+input[type=checkbox],input[type=radio]{width:24px;height:24px;flex:none;margin:0;accent-color:var(--blu)}
+.scelta{display:flex;gap:12px;align-items:flex-start;padding:9px 0;cursor:pointer}
+.totale{display:flex;justify-content:space-between;align-items:baseline;gap:16px;background:var(--blu-pallido);border-radius:var(--raggio);padding:16px 20px;margin-top:20px}
+.totale b{font:900 28px Nunito,Arial,sans-serif;color:var(--blu-scuro);white-space:nowrap}
+.avviso{background:#fff3e6;border-radius:var(--raggio-sm);padding:14px 16px;margin-top:16px}
+.avviso .scelta{padding-bottom:0}
+.errore-box{background:#fdecec;color:#8e1c1c;border-radius:var(--raggio-sm);padding:14px 16px;margin-top:20px}
+.consenso{border-top:1px solid var(--bordo);margin-top:16px;padding-top:16px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;font-weight:700;float:left;width:100%}
+legend+*{clear:both}
+form.scheda>.campo:first-child{margin-top:0}
+canvas{width:100%;height:170px;border:1px dashed var(--bordo-campo);border-radius:var(--raggio-sm);touch-action:none;background:#fff;display:block;cursor:crosshair}
+.firma-testa{display:flex;justify-content:space-between;align-items:center;gap:10px}
+dl{margin:12px 0 0}
+dt{font-size:16px;color:var(--testo-sec);margin-top:12px}
+dd{margin:0;overflow-wrap:anywhere}
+.iban{font-size:clamp(17px,4.6vw,22px);font-weight:700;overflow-wrap:anywhere}
+.fatto{color:var(--verde)}
+@media(prefers-reduced-motion:no-preference){button{transition:background-color .15s}}
+</style>
+</head>
+<body>
+<header><img src="https://az-ph.com/wp-content/uploads/2026/05/ANSPI-Castellucchio-_-Logo@4x.png" alt="ANSPI Castellucchio"></header>
+<div id="anteprima" hidden></div>
+<main id="app"></main>
+<footer>Associazione Santa Chiara e San Francesco ANSPI - APS ETS<br>Via Roma 29, 46014 Castellucchio MN<br>Tel. <a href="tel:+390376438106">0376 438106</a> · C.F. 93067410204</footer>
+
+<script>
+'use strict';
+// ============================ DA CONFIGURARE ============================
+// Incolla qui l'indirizzo della web app (finisce con /exec).
+// Finché è vuoto la pagina funziona in anteprima con dati inventati.
+const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyroL2H7H9UG0amwv4yshGuc87hWXCvvPb-xv7YCgYF4iaTH-koasylipNX3HQYmmhH/exec';
+const ANNO = 2027;
+const PRIVACY = 'https://az-ph.com/wp-content/uploads/2025/04/ANSPI-_-informativa-privacy.pdf';
+const EMAIL_ORG = 'oratoriocastellucchio5@gmail.com';
+let PREZZI = [0, 10, 17, 22, 27]; // 1, 2, 3, 4 o più persone. Quello che vale è il prezzo nello script.
+const MAX_PERSONE = 10;
+// ========================================================================
+
+const LUOGHI = { E897: 'Mantova', B110: 'Bozzolo', A470: 'Asola', C195: 'Castellucchio', B898: 'Casalmaggiore', D284: 'Desenzano del Garda', B157: 'Brescia', D227: 'Curtatone', E253: 'Guastalla' };
+const PASSI = ['persone', 'referente', 'consensi', 'riepilogo'];
+const NOMI_PASSI = { persone: 'Persone', referente: 'Chi compila', consensi: 'Consensi e firme', riepilogo: 'Riepilogo' };
+const vuoto = () => ({ passo: 'email', email: '', token: '', persone: [], referente: { nome: '', cognome: '', cell: '' }, g2: { nome: '', cognome: '', cell: '' }, minori: {}, note: '', nucleo: false, edit: null, id: '', esito: null });
+let S = vuoto();
+const app = document.getElementById('app');
+
+// ---------------------------------------------------------------- strumenti
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const pul = s => String(s || '').replace(/\s+/g, ' ').trim();
+const prezzo = n => PREZZI[Math.min(n, PREZZI.length - 1)];
+const quante = n => n === 1 ? '1 persona' : n + ' persone';
+const scelte = () => S.persone.filter(p => p.sel);
+const minorenni = () => scelte().filter(p => nascita(p.cf).eta < 18);
+const adulti = () => scelte().filter(p => nascita(p.cf).eta >= 18);
+const emailOk = s => /^[a-z0-9][a-z0-9._%+-]*@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,10}$/i.test(s);
+function telOk(s) {
+  s = String(s || '').trim();
+  if (/^(\+|00)/.test(s) && !/^(\+|00)\s*39/.test(s)) { const n = s.replace(/\D/g, '').replace(/^00/, ''); return n.length >= 8 && n.length <= 15; }
+  let n = s.replace(/\D/g, '').replace(/^00/, '');
+  while (n.startsWith('39') && n.length > 10) n = n.slice(2);
+  return /^(3\d{8,9}|0\d{5,10})$/.test(n);
+}
+const normCF = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+function nascita(cf) {
+  const num = (a, b) => Number(cf.slice(a, b).replace(/[LMNPQRSTUV]/g, c => 'LMNPQRSTUV'.indexOf(c)));
+  const o = new Date(), m = 'ABCDEHLMPRST'.indexOf(cf[8]) + 1;
+  let g = num(9, 11), a = num(6, 8);
+  const f = g > 40; if (f) g -= 40;
+  a += 2000 + a > o.getFullYear() ? 1900 : 2000;
+  const d = new Date(Date.UTC(a, m - 1, g));
+  if (d.getUTCMonth() !== m - 1 || d.getUTCDate() !== g) return null;
+  const eta = o.getFullYear() - a - (o.getMonth() + 1 < m || (o.getMonth() + 1 === m && o.getDate() < g) ? 1 : 0);
+  return { f, eta, testo: String(g).padStart(2, '0') + '/' + String(m).padStart(2, '0') + '/' + a };
+}
+function cfOk(cf) {
+  if (!/^[A-Z]{6}[0-9LMNPQRSTUV]{2}[ABCDEHLMPRST][0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{3}[A-Z]$/.test(cf)) return false;
+  const d = [1, 0, 5, 7, 9, 13, 15, 17, 19, 21, 2, 4, 18, 20, 11, 3, 6, 8, 12, 14, 16, 10, 22, 25, 24, 23];
+  let s = 0;
+  for (let i = 0; i < 15; i++) { const c = cf.charCodeAt(i), v = c < 65 ? c - 48 : c - 65; s += i % 2 ? v : d[v]; }
+  return String.fromCharCode(65 + s % 26) === cf[15] && !!nascita(cf);
+}
+function cfNome(cf, cognome, nome) {
+  const p = s => { s = s.normalize('NFD').toUpperCase().replace(/[^A-Z]/g, ''); return [s.replace(/[AEIOU]/g, ''), s.replace(/[^AEIOU]/g, '')]; };
+  const c = p(cognome), n = p(nome), k = n[0].length > 3 ? n[0][0] + n[0][2] + n[0][3] : n[0];
+  return cf.slice(0, 6) === (c.join('') + 'XXX').slice(0, 3) + (k + n[1] + 'XXX').slice(0, 3);
+}
+function mancano(p) {
+  const m = [];
+  if (!cfOk(p.cf)) m.push('codice fiscale');
+  if (!p.luogo) m.push('luogo di nascita');
+  if (!p.indirizzo || !p.localita || !/^\d{5}$/.test(p.cap) || !/^[A-Z]{2}$/i.test(p.prov)) m.push('indirizzo');
+  if (!emailOk(p.email)) m.push('email');
+  if (p.cell ? !telOk(p.cell) : (cfOk(p.cf) && nascita(p.cf).eta >= 18)) m.push('cellulare');
+  return m;
+}
+
+async function chiama(azione, dati) {
+  if (!WEBAPP_URL) return finto(azione, dati);
+  let r;
+  try {
+    const x = await fetch(WEBAPP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ azione, ...dati }) });
+    r = await x.json();
+  } catch (e) { throw new Error('Connessione non riuscita. Controlla la rete e riprova: i dati inseriti restano qui.'); }
+  if (!r.ok) { const e = new Error(r.errore || 'Si è verificato un errore. Riprova.'); e.tipo = r.tipo; throw e; }
+  return r;
+}
+
+// ---------------------------------------------------------------- pezzi di pagina
+function campo(id, etichetta, valore, o = {}) {
+  return `<div class="campo"><label for="f-${id}">${etichetta}${o.fac ? ' <span class="facolt">(facoltativo)</span>' : ''}</label>
+  <input id="f-${id}" value="${esc(valore)}" type="${o.tipo || 'text'}" ${o.attr || ''} ${o.classe ? `class="${o.classe}"` : ''} aria-describedby="e-${id}${o.aiuto ? ' a-' + id : ''}">
+  ${o.aiuto ? `<p class="aiuto" id="a-${id}">${o.aiuto}</p>` : ''}<p class="err" id="e-${id}" hidden></p></div>`;
+}
+const azioni = (avanti, indietro = true) => `<div id="errore" role="alert"></div><div class="azioni">${indietro ? '<button type="button" class="sec" data-indietro>Indietro</button>' : ''}<button type="button" class="pri" id="avanti">${avanti}</button></div>`;
+const val = id => pul($('f-' + id).value);
+function segna(id, msg) {
+  const i = $('f-' + id), e = $('e-' + id);
+  if (e) { e.textContent = msg || ''; e.hidden = !msg; }
+  if (i) msg ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid');
+  return !msg;
+}
+/** regole: [id, condizione valida, messaggio]. Porta al primo errore. */
+function controlla(regole) {
+  let primo = null; const visti = {};
+  regole.forEach(([id, ok, msg]) => { if (visti[id]) return; if (!segna(id, ok ? '' : msg)) { visti[id] = 1; primo = primo || id; } });
+  if (primo) { const n = $('f-' + primo) || $('e-' + primo); n.focus({ preventScroll: true }); ($('e-' + primo) || n).scrollIntoView({ block: 'center' }); }
+  return !primo;
+}
+function errore(msg) {
+  const b = $('errore'); b.innerHTML = msg ? '<div class="errore-box"></div>' : '';
+  if (msg) { b.firstChild.textContent = msg; b.scrollIntoView({ block: 'center' }); }
+}
+async function attendi(btn, testo, fn) {
+  const t = btn.textContent; btn.disabled = true; btn.textContent = testo; errore('');
+  try { await fn(); } catch (e) {
+    if (e.tipo === 'sessione') { S.passo = 'email'; S.token = ''; disegna(); errore('Per sicurezza la sessione è scaduta. Chiedi un nuovo codice: i dati inseriti restano qui.'); return; }
+    errore(e.message);
+  }
+  if (btn.isConnected) { btn.disabled = false; btn.textContent = t; }
+}
+// Serve al tasto Indietro del telefono; nelle anteprime può non essere permesso.
+function cronologia() { try { history.pushState({}, ''); } catch (e) { /* si usa il pulsante Indietro */ } }
+function vai(passo, storia = true) { S.passo = passo; if (storia) cronologia(); disegna(); }
+function indietro() {
+  if (S.passo === 'codice') return vai('email', false);
+  if (S.passo === 'persona') return vai('persone', false);
+  const i = PASSI.indexOf(S.passo); if (i > 0) vai(PASSI[i - 1], false);
+}
+addEventListener('popstate', () => { if (S.passo !== 'fatto' && S.passo !== 'email') { indietro(); cronologia(); } });
+
+function disegna() {
+  const i = PASSI.indexOf(S.passo === 'persona' ? 'persone' : S.passo);
+  const testa = i < 0 ? '' : `<div class="passi" aria-hidden="true">${PASSI.map((_, k) => `<span class="${k <= i ? 'on' : ''}"></span>`).join('')}</div><p class="passo-testo">Passo ${i + 1} di ${PASSI.length}: ${NOMI_PASSI[PASSI[i]]}</p>`;
+  app.innerHTML = testa + PAGINE[S.passo].html();
+  app.querySelectorAll('[data-indietro]').forEach(b => b.onclick = indietro);
+  // Niente invio nativo del modulo: alcune anteprime (app, email) lo bloccano.
+  const f = app.querySelector('form'), a = $('avanti');
+  if (a) a.onclick = () => PAGINE[S.passo].avanti(a);
+  if (f) {
+    f.onsubmit = e => e.preventDefault();
+    f.onkeydown = e => { if (e.key === 'Enter' && e.target.matches('input:not([type=checkbox]):not([type=radio])')) { e.preventDefault(); if (!a.disabled) a.click(); } };
+  }
+  if (PAGINE[S.passo].pronto) PAGINE[S.passo].pronto();
+  scrollTo(0, 0);
+  const h = app.querySelector('h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+}
+
+// ---------------------------------------------------------------- pagine
+const PAGINE = {
+  email: {
+    html: () => `<h1>Tesseramento ANSPI ${ANNO}</h1>
+      <p class="sotto">Una tessera per i nostri ragazzi, per il nostro oratorio, per la nostra comunità.</p>
+      <form class="scheda" novalidate><h2>Inizia con la tua email</h2>
+        <p>Ti mandiamo un codice. Se la famiglia era tesserata nel 2026, usa la stessa email: ritrovi i dati già compilati.</p>
+        ${campo('email', 'Email', S.email, { tipo: 'email', attr: 'autocomplete="email" inputmode="email" autocapitalize="none"' })}
+        ${azioni('Ricevi il codice', false)}</form>
+      <section class="scheda"><h2>Quanto costa</h2><table class="prezzi">${PREZZI.slice(1).map((p, i) => `<tr><td>${i + 1 === PREZZI.length - 1 ? i + 1 + ' o più persone' : quante(i + 1)}</td><td>${p} €</td></tr>`).join('')}</table>
+        <p class="aiuto">Il prezzo ridotto vale per persone dello stesso nucleo familiare, tesserate con un'unica richiesta.</p></section>`,
+    avanti(b) {
+      S.email = val('email').toLowerCase();
+      if (!controlla([['email', emailOk(S.email), 'Scrivi un indirizzo email valido.']])) return;
+      attendi(b, 'Invio in corso…', async () => { await chiama('inviaCodice', { email: S.email }); vai('codice'); });
+    }
+  },
+  codice: {
+    html: () => `<h1>Controlla la tua email</h1><p class="sotto">Abbiamo mandato un codice di 6 cifre a <b>${esc(S.email)}</b>. Se non lo trovi, guarda anche nello spam.</p>
+      <form class="scheda" novalidate>${campo('codice', 'Codice', '', { attr: 'inputmode="numeric" autocomplete="one-time-code" maxlength="8"' })}
+      ${azioni('Continua')}<button type="button" class="testo" id="nuovo">Mandami un altro codice</button></form>`,
+    pronto() {
+      $('nuovo').onclick = e => attendi(e.target, 'Invio in corso…', async () => { await chiama('inviaCodice', { email: S.email }); $('f-codice').value = ''; $('f-codice').focus(); });
+    },
+    avanti(b) {
+      const c = val('codice').replace(/\D/g, '');
+      if (!controlla([['codice', c.length === 6, 'Il codice ha 6 cifre.']])) return;
+      attendi(b, 'Controllo…', async () => {
+        const r = await chiama('verificaCodice', { email: S.email, codice: c });
+        S.token = r.token; PREZZI = r.prezzi || PREZZI;
+        // Dopo una sessione scaduta si tengono le modifiche già fatte.
+        const prima = S.persone;
+        S.persone = r.persone.map(p => { const v = prima.find(x => x.cf === p.cf); return v && !p.stato ? { ...v, stato: '' } : { ...p, sel: false }; })
+          .concat(prima.filter(x => x.nuova && !r.persone.some(p => p.cf === x.cf)));
+        vai('persone');
+      });
+    }
+  },
+  persone: {
+    html() {
+      const stati = { richiesta: 'Tessera già richiesta, in attesa di pagamento', pagata: 'Tessera già richiesta e pagata', emessa: 'Tessera già emessa', altro: 'Tesserato in un altro oratorio' };
+      const n = scelte().length;
+      return `<h1>Chi vuoi tesserare?</h1><p class="sotto">${S.persone.length ? 'Seleziona solo chi vuole la tessera ' + ANNO + ' e verifica i suoi dati.' : 'Aggiungi una alla volta le persone che vogliono la tessera ' + ANNO + '. Se la vuoi anche tu, aggiungi anche te.'}</p>
+      ${S.persone.length ? `<ul class="persone">${S.persone.map((p, i) => {
+        const m = p.stato ? [] : mancano(p), nas = cfOk(p.cf) ? nascita(p.cf) : null;
+        return `<li><label><input type="checkbox" data-i="${i}" ${p.sel ? 'checked' : ''} ${p.stato ? 'disabled' : ''}><span><b>${esc(p.nome)} ${esc(p.cognome)}</b><small>${p.stato ? stati[p.stato] : (nas ? (nas.f ? 'Nata' : 'Nato') + ' il ' + nas.testo : '')}</small>${m.length ? `<small class="manca">Da completare: ${m.join(', ')}</small>` : ''}</span></label>
+        ${p.stato ? '' : `<button type="button" class="testo" data-mod="${i}" aria-label="Modifica i dati di ${esc(p.nome)}">Modifica</button>
+        <div class="dati" id="d-${i}" ${p.sel && !m.length ? '' : 'hidden'}><dl>${[['Codice fiscale', p.cf], ['Luogo di nascita', p.luogo], ['Indirizzo', `${p.indirizzo}, ${p.cap} ${p.localita} (${String(p.prov || '').toUpperCase()})`], ['Email a cui mandare la tessera', p.email], ['Cellulare', p.cell || 'Non indicato']].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+        <label class="scelta"><input type="checkbox" id="f-ok${i}" data-ok="${i}" ${p.ok ? 'checked' : ''}><span>Ho verificato, i dati sono giusti</span></label><p class="err" id="e-ok${i}" hidden></p></div>`}</li>`;
+      }).join('')}</ul>` : ''}
+      <div class="campo"><button type="button" class="sec" id="aggiungi">Aggiungi una persona</button></div>
+      <div class="totale" aria-live="polite"><span id="tot-n">${n ? quante(n) : 'Nessuna persona selezionata'}</span><b id="tot">${prezzo(n)} €</b></div>
+      <form novalidate>${azioni('Continua', false)}</form>`;
+    },
+    pronto() {
+      $('aggiungi').onclick = () => { if (S.persone.length >= 30 || scelte().length >= MAX_PERSONE) return errore('Puoi tesserare al massimo ' + MAX_PERSONE + ' persone per volta.'); S.edit = null; vai('persona'); };
+      app.querySelectorAll('[data-mod]').forEach(b => b.onclick = () => { S.edit = +b.dataset.mod; vai('persona'); });
+      app.querySelectorAll('[data-ok]').forEach(c => c.onchange = () => { S.persone[+c.dataset.ok].ok = c.checked; });
+      app.querySelectorAll('[data-i]').forEach(c => c.onchange = () => {
+        const p = S.persone[+c.dataset.i]; p.sel = c.checked;
+        if (p.sel && mancano(p).length) { S.edit = +c.dataset.i; return vai('persona'); }
+        $('d-' + c.dataset.i).hidden = !p.sel;
+        const n = scelte().length; $('tot-n').textContent = n ? quante(n) : 'Nessuna persona selezionata'; $('tot').textContent = prezzo(n) + ' €'; errore('');
+      });
+    },
+    avanti() {
+      const s = scelte();
+      if (!s.length) return errore('Seleziona o aggiungi almeno una persona.');
+      if (s.length > MAX_PERSONE) return errore('Puoi tesserare al massimo ' + MAX_PERSONE + ' persone per volta.');
+      const k = S.persone.findIndex(p => p.sel && mancano(p).length);
+      if (k >= 0) { S.edit = k; return vai('persona'); }
+      if (!controlla(S.persone.map((p, i) => ['ok' + i, p.ok, 'Verifica i dati di ' + p.nome + '. Se qualcosa non va, premi Modifica.']).filter((x, i) => S.persone[i].sel))) return;
+      vai('referente');
+    }
+  },
+  persona: {
+    html() {
+      const nuova = S.edit === null, base = S.persone.find(p => p.indirizzo) || {};
+      const p = nuova ? { email: S.email, indirizzo: base.indirizzo, localita: base.localita, cap: base.cap, prov: base.prov } : S.persone[S.edit];
+      const libera = nuova || p.nuova;
+      return `<h1>${nuova ? 'Aggiungi una persona' : 'Dati di ' + esc(p.nome)}</h1>
+      <form class="scheda" novalidate>
+      ${campo('cf', 'Codice fiscale', p.cf, { classe: 'maiusc', attr: `autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" ${libera ? '' : 'readonly'}`, aiuto: ' ' })}
+      <div class="due">${campo('nome', 'Nome', p.nome, { attr: libera ? '' : 'readonly' })}${campo('cognome', 'Cognome', p.cognome, { attr: libera ? '' : 'readonly' })}</div>
+      ${libera ? '' : `<p class="aiuto">Se nome o codice fiscale sono sbagliati, scrivilo nelle note alla fine.</p>`}
+      <div class="avviso" id="dubbio" hidden><p>Il codice fiscale non sembra corrispondere a nome e cognome. Ricontrolla.</p><label class="scelta"><input type="checkbox" id="f-dubbio"><span>Ho controllato, i dati sono giusti</span></label></div>
+      ${campo('luogo', 'Luogo di nascita', p.luogo, { aiuto: 'Comune, oppure Stato se all\'estero.' })}
+      ${campo('indirizzo', 'Indirizzo di residenza', p.indirizzo, { attr: 'autocomplete="street-address"', aiuto: 'Via e numero civico.' })}
+      <div class="locprov">${campo('localita', 'Comune', p.localita)}${campo('cap', 'CAP', p.cap, { attr: 'inputmode="numeric" maxlength="5"' })}${campo('prov', 'Prov.', p.prov, { classe: 'maiusc', attr: 'maxlength="2"' })}</div>
+      ${campo('pemail', 'Email a cui mandare la tessera', p.email, { tipo: 'email', attr: 'inputmode="email" autocapitalize="none"' })}
+      ${campo('cell', 'Cellulare <span class="facolt" id="cell-fac"></span>', p.cell, { tipo: 'tel' })}
+      ${azioni(nuova ? 'Aggiungi' : 'Salva')}
+      ${libera && !nuova ? '<button type="button" class="testo" id="togli">Togli questa persona</button>' : ''}</form>`;
+    },
+    pronto() {
+      const leggi = () => {
+        const cf = normCF($('f-cf').value), ok = cfOk(cf), n = ok && nascita(cf);
+        $('a-cf').textContent = n ? (n.f ? 'Nata' : 'Nato') + ' il ' + n.testo + (n.eta < 18 ? ', minorenne' : '') : 'Da qui ricaviamo la data di nascita.';
+        $('cell-fac').textContent = n && n.eta < 18 ? '(facoltativo)' : '';
+        if (ok && !$('f-luogo').value && LUOGHI[cf.slice(11, 15)]) $('f-luogo').value = LUOGHI[cf.slice(11, 15)];
+        if (ok) segna('cf', '');
+      };
+      $('f-cf').oninput = leggi; leggi();
+      if ($('togli')) $('togli').onclick = () => { S.persone.splice(S.edit, 1); vai('persone', false); };
+    },
+    avanti() {
+      const nuova = S.edit === null, v = {
+        cf: normCF($('f-cf').value), nome: val('nome'), cognome: val('cognome'), luogo: val('luogo'), indirizzo: val('indirizzo'), localita: val('localita'),
+        cap: val('cap'), prov: val('prov').toUpperCase(), email: val('pemail').toLowerCase(), cell: val('cell')
+      };
+      const doppio = S.persone.findIndex(p => p.cf === v.cf), adulto = cfOk(v.cf) && nascita(v.cf).eta >= 18;
+      if (!controlla([
+        ['cf', v.cf.length === 16, 'Il codice fiscale ha 16 caratteri.'], ['cf', cfOk(v.cf), 'C\'è un errore nel codice fiscale. Ricopialo dalla tessera sanitaria.'],
+        ['cf', doppio < 0 || doppio === S.edit, 'Questa persona è già nell\'elenco.'],
+        ['nome', v.nome, 'Scrivi il nome.'], ['cognome', v.cognome, 'Scrivi il cognome.'], ['luogo', v.luogo, 'Scrivi il luogo di nascita.'],
+        ['indirizzo', v.indirizzo, 'Scrivi via e numero.'], ['localita', v.localita, 'Scrivi il comune.'], ['cap', /^\d{5}$/.test(v.cap), '5 cifre.'], ['prov', /^[A-Z]{2}$/.test(v.prov), '2 lettere.'],
+        ['pemail', emailOk(v.email), 'Scrivi un indirizzo email valido.'], ['cell', v.cell ? telOk(v.cell) : !adulto, v.cell ? 'Controlla il numero.' : 'Scrivi il cellulare.']
+      ])) return;
+      if ((nuova || S.persone[S.edit].nuova) && !cfNome(v.cf, v.cognome, v.nome) && !$('f-dubbio').checked) { $('dubbio').hidden = false; $('dubbio').scrollIntoView({ block: 'center' }); return; }
+      if (nuova) S.persone.push({ ...v, sel: true, ok: true, nuova: true, stato: '' });
+      else Object.assign(S.persone[S.edit], v, { sel: true, ok: true });
+      vai('persone', false);
+    }
+  },
+  referente: {
+    html() {
+      const m = minorenni(), r = S.referente;
+      if (!r.nome && !r.cognome) {
+        const g = (m.find(p => p.g1 && p.g1.nome) || {}).g1, a = adulti()[0] || S.persone.find(p => cfOk(p.cf) && nascita(p.cf).eta >= 18);
+        if (m.length && g) Object.assign(r, g); else if (a) Object.assign(r, { nome: a.nome, cognome: a.cognome, cell: a.cell });
+      }
+      if (m.length && !S.g2.nome && !S.g2.cognome) { const g = (m.find(p => p.g2 && p.g2.nome) || {}).g2; if (g) Object.assign(S.g2, g); }
+      const f = (k, o) => `<div class="due">${campo(k + 'nome', 'Nome', o.nome, k === 'r' ? { attr: 'autocomplete="given-name"' } : {})}${campo(k + 'cognome', 'Cognome', o.cognome, k === 'r' ? { attr: 'autocomplete="family-name"' } : {})}</div>${campo(k + 'cell', 'Cellulare', o.cell, { tipo: 'tel', attr: k === 'r' ? 'autocomplete="tel"' : '' })}`;
+      return `<h1>Chi compila la richiesta?</h1><p class="sotto">${m.length ? 'Per i minorenni deve compilare e firmare un genitore o un tutore.' : 'Useremo questi contatti se serve un chiarimento.'}</p>
+      <form novalidate><section class="scheda"><h2>I tuoi dati</h2>${f('r', r)}</section>
+      ${m.length ? `<section class="scheda"><h2>Altro genitore <span class="facolt">(facoltativo)</span></h2>${f('g', S.g2)}</section>` : ''}
+      ${azioni('Continua')}</form>`;
+    },
+    avanti() {
+      const l = k => ({ nome: val(k + 'nome'), cognome: val(k + 'cognome'), cell: val(k + 'cell') });
+      const r = l('r'), reg = [['rnome', r.nome, 'Scrivi il nome.'], ['rcognome', r.cognome, 'Scrivi il cognome.'], ['rcell', telOk(r.cell), 'Controlla il numero.']];
+      let g = S.g2;
+      if ($('f-gnome')) { g = l('g'); const c = g.nome || g.cognome || g.cell; reg.push(['gnome', !c || g.nome, 'Scrivi il nome.'], ['gcognome', !c || g.cognome, 'Scrivi il cognome.'], ['gcell', !g.cell || telOk(g.cell), 'Controlla il numero.']); }
+      if (!controlla(reg)) return;
+      // Una firma già fatta vale solo per la persona che l'ha fatta.
+      const chi = o => (o.nome + ' ' + o.cognome).toLowerCase();
+      if (S.firmatari && S.firmatari[0] !== chi(r)) { S.minori.firma = ''; S.minori.unica = false; }
+      if (S.firmatari && S.firmatari[1] !== chi(g)) S.minori.firma2 = '';
+      S.firmatari = [chi(r), chi(g)];
+      S.referente = r; S.g2 = g; vai('consensi');
+    }
+  },
+  consensi: {
+    blocchi() {
+      const b = [];
+      if (minorenni().length) b.push({ id: 'm', dati: S.minori, tit: 'Per ' + minorenni().map(p => p.nome).join(', '), chi: S.referente.nome + ' ' + S.referente.cognome, minori: true });
+      adulti().forEach((p, i) => b.push({ id: 'a' + i, dati: p.cons = p.cons || {}, tit: 'Per ' + p.nome + ' ' + p.cognome, chi: p.nome + ' ' + p.cognome }));
+      return b;
+    },
+    html() {
+      const radio = (b, k, si, no) => ['Sì', 'No'].map(v => `<label class="scelta"><input type="radio" name="${b.id}-${k}" value="${v}" ${b.dati[k] === v ? 'checked' : ''}><span>${v === 'Sì' ? si : no}</span></label>`).join('') + `<p class="err" id="e-${b.id}${k}" tabindex="-1" hidden></p>`;
+      const firma = (b, k, chi, fac) => `<div class="consenso"><div class="firma-testa"><span class="gruppo-tit">Firma di ${esc(chi)}${fac ? ' <span class="facolt">(facoltativa)</span>' : ''}</span><button type="button" class="testo" data-canc="${b.id}-${k}">Cancella</button></div><canvas id="c-${b.id}-${k}" role="img" aria-label="Riquadro per la firma di ${esc(chi)}"></canvas><p class="aiuto">Firma con il dito o con il mouse.</p><p class="err" id="e-${b.id}${k}" tabindex="-1" hidden></p></div>`;
+      return `<h1>Consensi e firme</h1><p class="sotto">${adulti().length + (minorenni().length ? 1 : 0) > 1 ? 'Ogni maggiorenne firma per sé.' : 'Manca poco.'}</p><form novalidate>${this.blocchi().map(b => `<section class="scheda"><h2>${esc(b.tit)}</h2>
+        <label class="scelta"><input type="checkbox" id="f-${b.id}privacy" ${b.dati.privacy ? 'checked' : ''}><span>${b.minori ? 'Dichiariamo' : 'Dichiaro'} di aver letto l'<a href="${PRIVACY}" target="_blank" rel="noopener">informativa privacy</a> (Regolamento UE 679/2016).</span></label><p class="err" id="e-${b.id}privacy" hidden></p>
+        <fieldset class="consenso"><legend>Foto e video durante le attività</legend><p class="aiuto">Per raccontare le attività dell'associazione.</p>${b.minori ? radio(b, 'foto', 'Sì, prestiamo il consenso', 'No, neghiamo il consenso') : radio(b, 'foto', 'Sì, presto il consenso', 'No, nego il consenso')}</fieldset>
+        <fieldset class="consenso"><legend>Comunicazioni su iniziative e newsletter</legend>${b.minori ? radio(b, 'marketing', 'Sì, prestiamo il consenso', 'No, neghiamo il consenso') : radio(b, 'marketing', 'Sì, presto il consenso', 'No, nego il consenso')}</fieldset>
+        ${firma(b, 'firma', b.chi)}${b.minori ? (S.g2.nome ? firma(b, 'firma2', S.g2.nome + ' ' + S.g2.cognome, true) : '') + `<div class="consenso" id="unica"><b>Firma un solo genitore</b><label class="scelta"><input type="checkbox" id="f-munica" ${b.dati.unica ? 'checked' : ''}><span>Il firmatario, in qualità di genitore, o di chi ne esercita la responsabilità genitoriale, consapevole delle conseguenze amministrative e penali per chi rilasci dichiarazioni non corrispondenti a verità, ai sensi del DPR 445/2000, dichiara di aver effettuato la scelta/richiesta in osservanza delle disposizioni sulla responsabilità genitoriale di cui agli artt. 316, 337 ter e 337 quater del codice civile, che richiedono il consenso di entrambi i genitori.</span></label><p class="err" id="e-munica" hidden></p></div>` : ''}</section>`).join('')}${azioni('Continua')}</form>`;
+    },
+    pronto() {
+      // La dichiarazione serve solo se manca la seconda firma.
+      const unica = () => { if ($('unica')) $('unica').hidden = !!(S.g2.nome && S.minori.firma2); };
+      if ($('f-munica')) $('f-munica').onchange = e => S.minori.unica = e.target.checked;
+      unica();
+      this.blocchi().forEach(b => {
+        $(`f-${b.id}privacy`).onchange = e => b.dati.privacy = e.target.checked;
+        app.querySelectorAll(`[name="${b.id}-foto"],[name="${b.id}-marketing"]`).forEach(r => r.onchange = () => { b.dati[r.name.split('-')[1]] = r.value; });
+        ['firma', 'firma2'].forEach(k => { const c = $(`c-${b.id}-${k}`); if (c) firmaSu(c, b.dati, k, app.querySelector(`[data-canc="${b.id}-${k}"]`), unica); });
+      });
+    },
+    avanti() {
+      const r = [];
+      this.blocchi().forEach(b => { const d = b.dati; r.push([b.id + 'privacy', d.privacy, 'Conferma di aver letto l\'informativa.'], [b.id + 'foto', d.foto, 'Scegli sì o no.'], [b.id + 'marketing', d.marketing, 'Scegli sì o no.'], [b.id + 'firma', d.firma, 'Manca la firma.']);
+        if (b.minori && !(S.g2.nome && d.firma2)) r.push(['munica', d.unica, 'Se firma un solo genitore serve questa dichiarazione.']); });
+      if (controlla(r)) vai('riepilogo');
+    }
+  },
+  riepilogo: {
+    html() {
+      const s = scelte(), r = S.referente;
+      return `<h1>Controlla e invia</h1><section class="scheda"><h2>Tessere ${ANNO}</h2><dl>${s.map(p => `<dt>${esc(p.nome)} ${esc(p.cognome)}</dt><dd>${esc(p.cf)}<br>${esc(p.indirizzo)}, ${esc(p.cap)} ${esc(p.localita)} (${esc(p.prov.toUpperCase())})<br>Tessera a: ${esc(p.email)}</dd>`).join('')}<dt>Richiesta di</dt><dd>${esc(r.nome)} ${esc(r.cognome)}, ${esc(r.cell)}<br>${esc(S.email)}</dd></dl></section>
+      <div class="totale"><span>${quante(s.length)}</span><b>${prezzo(s.length)} €</b></div>
+      <form novalidate>${s.length > 1 ? `<div class="campo"><label class="scelta"><input type="checkbox" id="f-nucleo" ${S.nucleo ? 'checked' : ''}><span>Dichiaro che queste persone fanno parte dello stesso nucleo familiare.</span></label><p class="err" id="e-nucleo" hidden></p></div>` : ''}
+      <div class="campo"><label for="f-note">Hai qualcosa da segnalarci? <span class="facolt">(facoltativo)</span></label><textarea id="f-note" maxlength="500">${esc(S.note)}</textarea></div>
+      ${azioni('Invia la richiesta')}</form>`;
+    },
+    pronto() { $('f-note').oninput = e => S.note = e.target.value; if ($('f-nucleo')) $('f-nucleo').onchange = e => S.nucleo = e.target.checked; },
+    avanti(b) {
+      if ($('f-nucleo') && !controlla([['nucleo', S.nucleo, 'Serve per applicare il prezzo ridotto. Altrimenti invia richieste separate.']])) return;
+      const min = minorenni().length > 0, persone = scelte().map(p => {
+        const o = {}; ['cf', 'nome', 'cognome', 'luogo', 'indirizzo', 'localita', 'cap', 'prov', 'email', 'cell'].forEach(k => o[k] = p[k]);
+        if (nascita(p.cf).eta >= 18) o.consensi = p.cons; return o;
+      });
+      const dati = { persone, referente: S.referente, g2: min ? S.g2 : null, consensiMinori: min ? { ...S.minori, firma2: S.g2.nome ? S.minori.firma2 : '' } : null, nucleo: S.nucleo, note: S.note };
+      // Stesso contenuto = stesso id: un secondo tocco dopo un errore di rete non crea una seconda richiesta.
+      const impronta = JSON.stringify(dati); if (S.impronta !== impronta) { S.impronta = impronta; S.id = Date.now().toString(36) + Math.random().toString(36).slice(2); }
+      attendi(b, 'Invio in corso…', async () => { S.esito = await chiama('inviaRichiesta', { token: S.token, idRichiesta: S.id, ...dati }); vai('fatto'); });
+    }
+  },
+  fatto: {
+    html() {
+      const e = S.esito, el = a => a.map(esc).join(', ');
+      return `<h1 class="fatto">Richiesta ricevuta</h1>
+      ${e.persone.length ? `<p class="sotto">Tessera ANSPI ${e.anno} per ${el(e.persone)}. ${e.emailNonInviata ? 'Non siamo riusciti a mandarti l\'email di conferma: salva questa pagina.' : 'Ti abbiamo mandato una conferma con questi dati a ' + esc(S.email) + '.'}</p>
+      <section class="scheda"><h2>Da pagare: ${e.totale} €</h2><dl><dt>Bonifico intestato a</dt><dd>${esc(e.intestatario)}</dd><dt>IBAN</dt><dd class="iban" id="iban">${esc(e.iban)}</dd><dt>Causale</dt><dd><b>${esc(e.causale)}</b></dd></dl>
+      <div class="campo"><button type="button" class="sec" id="copia">Copia IBAN</button></div>${e.contanti ? `<p class="consenso">Oppure: ${esc(e.contanti.charAt(0).toLowerCase() + e.contanti.slice(1))}.</p>` : ''}</section>
+      <p class="sotto">La tessera sarà emessa dopo il pagamento.</p>` : ''}
+      ${e.inVerifica.length ? `<div class="avviso"><b>Da verificare: ${el(e.inVerifica)}</b><p>Non sono comprese nel totale. Ti contatteremo noi, oppure scrivi a ${EMAIL_ORG}.</p></div>` : ''}
+      ${WEBAPP_URL ? '' : '<div class="campo"><button type="button" class="sec" id="ancora">Anteprima: rientra come seconda volta</button></div>'}`;
+    },
+    pronto() {
+      if ($('ancora')) $('ancora').onclick = () => { const e = S.email; S = vuoto(); S.email = e; vai('email', false); };
+      const c = $('copia'); if (c) c.onclick = async () => { try { await navigator.clipboard.writeText(S.esito.iban); c.textContent = 'IBAN copiato'; } catch (e) { getSelection().selectAllChildren($('iban')); } };
+    }
+  }
+};
+
+/** Firma su canvas: conserva il disegno come PNG in dati[k]. */
+function firmaSu(c, dati, k, canc, cambiata) {
+  const L = 600, scala = L / c.clientWidth; c.width = L; c.height = Math.round(c.clientHeight * scala);
+  const x = c.getContext('2d'); x.lineWidth = 2.4 * scala; x.lineCap = x.lineJoin = 'round'; x.strokeStyle = '#1A2332';
+  if (dati[k]) { const i = new Image(); i.onload = () => { const r = Math.min(c.width / i.width, c.height / i.height); x.drawImage(i, 0, 0, i.width * r, i.height * r); }; i.src = dati[k]; }
+  let giu = false, lung = 0, u = null;
+  const pt = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; };
+  c.onpointerdown = e => { giu = true; u = pt(e); try { c.setPointerCapture(e.pointerId); } catch (_) {} };
+  c.onpointermove = e => { if (!giu) return; const p = pt(e); x.beginPath(); x.moveTo(...u); x.lineTo(...p); x.stroke(); lung += Math.hypot(p[0] - u[0], p[1] - u[1]); u = p; };
+  c.onpointerup = c.onpointercancel = () => { if (!giu) return; giu = false; if (lung > 60) { dati[k] = c.toDataURL('image/png'); const e = $('e-' + c.id.slice(2).replace('-', '')); if (e) e.hidden = true; cambiata(); } };
+  canc.onclick = () => { x.clearRect(0, 0, c.width, c.height); dati[k] = ''; lung = 0; cambiata(); };
+}
+
+// ---------------------------------------------------------------- anteprima con dati inventati
+function finto(azione, d) {
+  return new Promise((ok, no) => setTimeout(() => {
+    if (azione === 'inviaCodice') return ok({ ok: true });
+    if (azione === 'verificaCodice') {
+      if (d.codice !== '123456') return no(new Error('Il codice non è corretto.'));
+      const fatte = finto.fatte || [], casa = { luogo: 'Mantova', indirizzo: 'Via Esempio 1', localita: 'Castellucchio', cap: '46014', prov: 'MN', email: d.email };
+      const g1 = { nome: 'Anna', cognome: 'Prova', cell: '3330000000' }, g2 = { nome: '', cognome: '', cell: '' };
+      return ok({ ok: true, token: 'x', prezzi: PREZZI, persone: [
+        { ...casa, cf: 'PRVNNA80A41E897#', nome: 'Anna', cognome: 'Prova', cell: '3330000000', stato: '' },
+        { ...casa, cf: 'PRVLCU14C12E897#', nome: 'Luca', cognome: 'Prova', cell: '', g1, g2, stato: '' },
+        { ...casa, cf: 'PRVSRA11H55E897#', nome: 'Sara', cognome: 'Prova', cell: '', g1, g2, stato: 'emessa' }].map(p => ({ ...p, cf: completa(p.cf) }))
+        .map(p => fatte.some(x => x.cf === p.cf) ? { ...p, stato: 'richiesta' } : p).concat(fatte.filter(x => !/^PRV(NNA80A41|LCU14C12|SRA11H55)/.test(x.cf)).map(x => ({ ...x, stato: 'richiesta' }))) });
+    }
+    const p = d.persone; finto.fatte = (finto.fatte || []).concat(p);
+    ok({ ok: true, anno: ANNO, nucleo: ANNO + '-001', totale: prezzo(p.length), persone: p.map(x => x.nome + ' ' + x.cognome), inVerifica: [], causale: `Tessera ${ANNO}-001 ${p[0].cognome} ${p[0].nome}`, intestatario: 'Circolo ANSPI Santa Chiara e San Francesco', iban: 'IT40P0834057560000000360432', contanti: '' });
+  }, 400));
+}
+function completa(cf) { for (let i = 65; i < 91; i++) { const x = cf.slice(0, 15) + String.fromCharCode(i); if (cfOk(x)) return x; } }
+if (!WEBAPP_URL) { const a = $('anteprima'); a.hidden = false; a.textContent = 'Anteprima con dati inventati: non viene salvato né inviato nulla. Usa una email qualsiasi e il codice 123456.'; }
+
+// L'errore di un campo sparisce appena lo si corregge.
+app.addEventListener('input', e => { const id = e.target.name ? e.target.name.replace('-', '') : (e.target.id || '').replace(/^f-/, ''); if (id && $('e-' + id)) segna(id, ''); });
+
+disegna();
+</script>
+</body>
+</html>
